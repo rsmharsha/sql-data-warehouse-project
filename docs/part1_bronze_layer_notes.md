@@ -129,6 +129,7 @@ The video prints messages and load durations. Since MySQL has no PRINT, every lo
 | start_time, end_time, duration_sec | Timing, to find slow tables (bottlenecks) |
 | rows_loaded | Row count after the load, for the completeness check |
 | warning_count | Values MySQL had to adjust while loading, such as a badly formatted date. More than 0 means look closer |
+| rows_rejected, error_message | Added in Part 2 for the silver layer: rows deliberately left out, and the error text when a procedure marks a load `FAILED` (see part2 notes) |
 
 This is better than printed messages because the history of every run stays queryable.
 
@@ -139,7 +140,7 @@ This is better than printed messages because the history of every run stays quer
 | Completeness | Compare `COUNT(*)` with the file's line count | Table rows = file lines minus 1 (the header) |
 | Schema | `SELECT * ... LIMIT 10` on each table | Every column has data, and the right data: no first names in the key column, no shifting |
 | Hidden `\r` | Search the last text column for `CHAR(13)` | 0 rows |
-| Audit log | Look for `RUNNING` or `EMPTY` rows and warnings | All `SUCCESS`, warning_count 0 |
+| Audit log | Look for `RUNNING`, `EMPTY` or `FAILED` rows and warnings | All `SUCCESS`, warning_count 0 |
 
 **Why columns shift:** a wrong table definition (columns in the wrong order), the wrong delimiter, or a delimiter that also appears inside a value (a comma inside a name). This is one of the most common data engineering mistakes with CSV files.
 

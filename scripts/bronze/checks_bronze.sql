@@ -66,8 +66,9 @@ WHERE batch_id = (SELECT batch_id FROM dw_audit.load_log ORDER BY log_id DESC LI
 ORDER BY log_id;
 
 -- Problem loads: RUNNING = started but never finished (failed),
--- EMPTY = finished with 0 rows (empty file, or a failed load the client skipped past)
-SELECT * FROM dw_audit.load_log WHERE status IN ('RUNNING', 'EMPTY');
+-- EMPTY = finished with 0 rows (empty file, or a failed load the client skipped past),
+-- FAILED = a procedure caught an error (see error_message)
+SELECT * FROM dw_audit.load_log WHERE status IN ('RUNNING', 'EMPTY', 'FAILED');
 
 -- To see the warning details, run SHOW WARNINGS; straight after a single
 -- LOAD DATA statement (it only shows warnings from the previous statement).
